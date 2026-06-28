@@ -1,0 +1,4 @@
+teams 1
+AG 3
+played 0
+pending 0
