@@ -1,0 +1,16 @@
+{
+  "name": "kpl-rank-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KPL ranking probability calculator",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "check": "node --check server/server.js && node --check public/kpl_ui.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

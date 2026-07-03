@@ -13,7 +13,7 @@
 
 using namespace std;
 
-const string DATA_FILE = "kpl_data.json";
+const string DATA_FILE = "data/kpl_data.json";
 const string LEGACY_DATA_FILE = "kpl_data.txt";
 
 struct Team {

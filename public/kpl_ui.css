@@ -109,6 +109,11 @@
       justify-content: flex-end;
     }
 
+    .header-select {
+      width: auto;
+      min-width: 154px;
+    }
+
     .nav-groups {
       display: flex;
       align-items: center;
@@ -220,6 +225,51 @@
       flex-wrap: wrap;
     }
 
+    .impact-controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(160px, 220px) minmax(260px, 1.4fr);
+      gap: 10px;
+      align-items: end;
+    }
+
+    .impact-delta {
+      display: inline-block;
+      margin-left: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .impact-delta.up {
+      color: var(--good);
+    }
+
+    .impact-delta.down {
+      color: var(--bad);
+    }
+
+    .impact-locks {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .impact-locks h3 {
+      margin: 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .impact-lock-list {
+      display: grid;
+      gap: 6px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(120px, 1fr));
@@ -305,6 +355,23 @@
       background: #fbfcfd;
     }
 
+    .prob-cell {
+      width: 100%;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .prob-cell:hover {
+      color: #0b75a5;
+      text-decoration: underline;
+    }
+
     .compact table {
       min-width: 420px;
     }
@@ -388,6 +455,115 @@
       font-weight: 400;
     }
 
+    .team-link {
+      min-height: 0;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    .team-link:hover {
+      color: var(--accent-strong);
+    }
+
+    .team-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(17, 24, 39, 0.28);
+    }
+
+    .team-drawer.hidden {
+      display: none;
+    }
+
+    .team-drawer-panel {
+      width: min(520px, 100%);
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: #fff;
+      border-left: 1px solid var(--line);
+      box-shadow: -18px 0 40px rgba(17, 24, 39, 0.18);
+    }
+
+    .team-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .team-drawer-head h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+    }
+
+    .team-drawer-body {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .team-view-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      display: grid;
+      gap: 10px;
+    }
+
+    .team-view-card h3 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .team-view-stats,
+    .team-view-probs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .team-view-stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fafbfc;
+    }
+
+    .team-view-stat b {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 16px;
+    }
+
+    .team-view-stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .team-condition-list {
+      max-height: 230px;
+      overflow: auto;
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.55;
+    }
+
     .teams-list,
     .matches-list {
       display: grid;
@@ -456,6 +632,122 @@
       display: none;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .scenario-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(17, 24, 39, 0.42);
+    }
+
+    .scenario-modal.hidden {
+      display: none;
+    }
+
+    .scenario-panel {
+      width: min(1100px, 100%);
+      max-height: min(760px, calc(100vh - 48px));
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(17, 24, 39, 0.22);
+    }
+
+    .export-panel {
+      width: min(1280px, 100%);
+      max-height: min(860px, calc(100vh - 48px));
+    }
+
+    .scenario-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .scenario-head h2 {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .scenario-list {
+      min-height: 0;
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .scenario-conditions {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .scenario-conditions h3 {
+      margin: 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .scenario-conditions ol {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .scenario-detail-title {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .scenario-output {
+      width: 100%;
+      height: min(560px, calc(100vh - 210px));
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font: 13px/1.65 Consolas, "Microsoft YaHei", monospace;
+      white-space: pre;
+    }
+
+    .export-preview-body {
+      min-height: 0;
+      padding: 14px;
+      overflow: auto;
+      background: #eef2f6;
+    }
+
+    .export-preview-body img {
+      display: block;
+      max-width: none;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
     @media (max-width: 920px) {
       header {
         align-items: flex-start;
@@ -469,6 +761,7 @@
       .stat-grid,
       .standings-grid,
       .round2-group-grid,
+      .impact-controls,
       .grid-4,
       .edit-grid {
         grid-template-columns: 1fr 1fr;
@@ -485,6 +778,7 @@
       .edit-grid,
       .standings-grid,
       .round2-group-grid,
+      .impact-controls,
       .stat-grid {
         grid-template-columns: 1fr;
       }

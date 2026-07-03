@@ -248,16 +248,58 @@
         "b": "WB",
         "scoreA": 1,
         "scoreB": 3
+      },
+      {
+        "a": "狼队",
+        "b": "WST",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "RNG.M",
+        "b": "EDG.M",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "DRG",
+        "b": "SYG",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "a": "WB",
+        "b": "LGD.NBW",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "TTG",
+        "b": "TES.A",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "DYG",
+        "b": "RW",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "JDG",
+        "b": "WE",
+        "scoreA": 3,
+        "scoreB": 1
       }
     ]
   },
   "round2": {
     "groups": {
-      "JDG": "",
+      "JDG": "S",
       "TTG": "",
       "TES.A": "",
       "SYG": "",
-      "WE": "",
+      "WE": "B",
       "DRG": "",
       "WB": "S",
       "LGD.NBW": "S",
@@ -270,7 +312,7 @@
       "狼队": "",
       "DYG": "",
       "RW": "",
-      "WST": ""
+      "WST": "B"
     },
     "played": []
   }

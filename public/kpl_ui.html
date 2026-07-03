@@ -35,6 +35,11 @@
         </label>
         <button id="saveFile">保存 JSON</button>
         <button id="downloadJson">导出 JSON</button>
+        <select id="exportImageType" class="header-select" aria-label="导出图片类型">
+          <option value="standings">当前积分榜</option>
+          <option value="probability" selected>结果概率</option>
+          <option value="impact">单场赛果影响预览</option>
+        </select>
         <button id="exportImage">导出图片</button>
         <button id="recalc" class="primary">重新计算</button>
       </div>
@@ -66,6 +71,13 @@
             <div id="groupTabs" class="tabs"></div>
           </div>
           <div id="tables"></div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>单场赛果影响预览</h2>
+          </div>
+          <div id="round1ImpactPreview"></div>
         </section>
       </div>
 
@@ -158,6 +170,13 @@
           </div>
           <div id="round2Tables"></div>
         </section>
+
+        <section>
+          <div class="section-head">
+            <h2>单场赛果影响预览</h2>
+          </div>
+          <div id="round2ImpactPreview"></div>
+        </section>
       </div>
 
       <div id="round2EditorView" class="view hidden">
@@ -212,6 +231,50 @@
       </div>
     </main>
   </div>
+
+  <div id="scenarioModal" class="scenario-modal hidden" role="dialog" aria-modal="true" aria-labelledby="scenarioTitle">
+    <div class="scenario-panel">
+      <div class="scenario-head">
+        <div>
+          <h2 id="scenarioTitle">达成情况</h2>
+          <p id="scenarioSummary" class="message"></p>
+        </div>
+        <button id="closeScenarioModal" type="button">关闭</button>
+      </div>
+      <div id="scenarioList" class="scenario-list"></div>
+    </div>
+  </div>
+
+  <div id="exportPreviewModal" class="scenario-modal hidden" role="dialog" aria-modal="true" aria-labelledby="exportPreviewTitle">
+    <div class="scenario-panel export-panel">
+      <div class="scenario-head">
+        <div>
+          <h2 id="exportPreviewTitle">导出图片预览</h2>
+          <p id="exportPreviewFilename" class="message"></p>
+        </div>
+        <div class="form-actions">
+          <button id="cancelExportPreview" type="button">取消</button>
+          <button id="confirmExportPreview" class="primary" type="button">确认导出</button>
+        </div>
+      </div>
+      <div class="export-preview-body">
+        <img id="exportPreviewImage" alt="导出图片预览">
+      </div>
+    </div>
+  </div>
+
+  <aside id="teamViewDrawer" class="team-drawer hidden" aria-label="队伍视角">
+    <div class="team-drawer-panel">
+      <div class="team-drawer-head">
+        <div>
+          <h2 id="teamViewTitle">队伍视角</h2>
+          <p id="teamViewSubTitle" class="message"></p>
+        </div>
+        <button id="closeTeamView" type="button">关闭</button>
+      </div>
+      <div id="teamViewContent" class="team-drawer-body"></div>
+    </div>
+  </aside>
 
   <script src="kpl_ui.js"></script>
 </body>
