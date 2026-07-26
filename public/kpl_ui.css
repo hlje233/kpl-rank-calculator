@@ -114,6 +114,11 @@
       min-width: 154px;
     }
 
+    .round-select {
+      width: auto;
+      min-width: 176px;
+    }
+
     .nav-groups {
       display: flex;
       align-items: center;
@@ -156,15 +161,50 @@
       color: #fff;
     }
 
+    .round-switch button {
+      min-width: 92px;
+    }
+
     .layout {
       display: grid;
       padding: 16px;
+    }
+
+    .round-stage {
+      display: grid;
+      gap: 16px;
+      align-content: start;
     }
 
     .view {
       display: grid;
       gap: 16px;
       align-content: start;
+    }
+
+    .round-toolbar {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .round-toolbar-main,
+    .round-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .round-toolbar-main {
+      min-width: 260px;
+    }
+
+    .round-toolbar-main h2 {
+      margin-bottom: 4px;
+      font-size: 16px;
     }
 
     .edit-grid {
@@ -232,6 +272,78 @@
       align-items: end;
     }
 
+    .schedule-form {
+      grid-template-columns: minmax(150px, 180px) 1fr 1fr minmax(140px, 170px);
+    }
+
+    .schedule-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .schedule-day table th:first-child,
+    .schedule-day table td:first-child {
+      width: 72px;
+      text-align: center;
+    }
+
+    .schedule-score-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .schedule-score-inputs.compact {
+      width: 120px;
+      grid-template-columns: 56px 56px;
+    }
+
+    .schedule-score-inputs.compact input {
+      padding: 0 8px;
+      text-align: center;
+    }
+
+    .today-match-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .today-match {
+      min-height: 56px;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fafbfc;
+    }
+
+    .today-match b {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .today-match span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-weight: 700;
+    }
+
+    .today-match strong {
+      color: var(--accent-strong);
+      white-space: nowrap;
+    }
+
     .impact-delta {
       display: inline-block;
       margin-left: 4px;
@@ -274,6 +386,10 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(120px, 1fr));
       gap: 10px;
+    }
+
+    .stat-grid-3 {
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
     }
 
     .stat {
@@ -758,10 +874,21 @@
         justify-content: flex-start;
       }
 
+      .round-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .round-toolbar-actions {
+        width: 100%;
+      }
+
       .stat-grid,
       .standings-grid,
+      .today-match-list,
       .round2-group-grid,
       .impact-controls,
+      .schedule-form,
       .grid-4,
       .edit-grid {
         grid-template-columns: 1fr 1fr;
@@ -777,9 +904,16 @@
       .grid-4,
       .edit-grid,
       .standings-grid,
+      .today-match-list,
       .round2-group-grid,
       .impact-controls,
+      .schedule-form,
       .stat-grid {
         grid-template-columns: 1fr;
+      }
+
+      .round-select,
+      .round-toolbar-actions button {
+        width: 100%;
       }
     }

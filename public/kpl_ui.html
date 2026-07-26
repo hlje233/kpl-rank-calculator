@@ -13,21 +13,9 @@
         <h1>KPL 排名概率计算器</h1>
       </div>
       <div class="header-actions">
-        <div class="nav-groups" aria-label="页面视图">
-          <div class="nav-group">
-            <span>第一轮</span>
-            <div class="view-tabs" role="tablist" aria-label="第一轮">
-              <button id="showRound1Results" class="active" type="button">结果</button>
-              <button id="showRound1Editor" type="button">编辑</button>
-            </div>
-          </div>
-          <div class="nav-group">
-            <span>第二轮</span>
-            <div class="view-tabs" role="tablist" aria-label="第二轮">
-              <button id="showRound2Results" type="button">结果</button>
-              <button id="showRound2Editor" type="button">编辑</button>
-            </div>
-          </div>
+        <div class="view-tabs round-switch" role="tablist" aria-label="轮次">
+          <button id="showRound1" class="active" type="button">第一轮</button>
+          <button id="showRound2" type="button">第二轮</button>
         </div>
         <button id="openFile">打开 JSON</button>
         <label class="hidden">
@@ -35,29 +23,53 @@
         </label>
         <button id="saveFile">保存 JSON</button>
         <button id="downloadJson">导出 JSON</button>
-        <select id="exportImageType" class="header-select" aria-label="导出图片类型">
-          <option value="standings">当前积分榜</option>
-          <option value="probability" selected>结果概率</option>
-          <option value="impact">单场赛果影响预览</option>
-        </select>
-        <button id="exportImage">导出图片</button>
-        <button id="recalc" class="primary">重新计算</button>
       </div>
     </header>
 
     <main class="layout">
-      <div id="round1ResultsView" class="view">
-        <section>
+      <div id="round1Stage" class="round-stage">
+        <section class="round-toolbar">
+          <div class="round-toolbar-main">
+            <div>
+              <h2>第一轮</h2>
+              <span class="message">第一轮分组、积分与结果概率</span>
+            </div>
+            <div class="view-tabs" role="tablist" aria-label="第一轮视图">
+              <button id="showRound1Results" class="active" type="button">结果</button>
+              <button id="showRound1Editor" type="button">编辑</button>
+              <button id="showRound1Schedule" type="button">赛程</button>
+            </div>
+          </div>
+          <div class="round-toolbar-actions">
+            <select id="round1ExportImageType" class="round-select" aria-label="第一轮导出图片类型">
+              <option value="standings">当前积分榜</option>
+              <option value="probability" selected>结果概率</option>
+              <option value="impact">单场赛果影响预览</option>
+            </select>
+            <button id="round1ExportImage" type="button">导出图片</button>
+            <button id="round1Recalc" class="primary" type="button">重新计算</button>
+          </div>
+        </section>
+
+        <section id="round1StatsSummary">
           <div class="section-body">
-            <div class="stat-grid">
-              <div class="stat"><b id="statTeams">0</b><span>队伍</span></div>
-              <div class="stat"><b id="statPlayed">0</b><span>已赛</span></div>
-              <div class="stat"><b id="statPending">0</b><span>自动推导未赛</span></div>
-              <div class="stat"><b id="statGroups">0</b><span>小组</span></div>
+            <div class="stat-grid stat-grid-3">
+              <div class="stat"><b id="statRound1Teams">0</b><span>队伍数</span></div>
+              <div class="stat"><b id="statRound1Played">0</b><span>已赛</span></div>
+              <div class="stat"><b id="statRound1Pending">0</b><span>未赛</span></div>
             </div>
           </div>
         </section>
 
+        <section id="round1TodaySummary" class="hidden">
+          <div class="section-head">
+            <h2>今日赛程</h2>
+            <span id="round1TodayDate" class="message"></span>
+          </div>
+          <div id="round1TodayMatches" class="section-body"></div>
+        </section>
+
+        <div id="round1ResultsView" class="view">
         <section>
           <div class="section-head">
             <h2>第一轮当前积分榜</h2>
@@ -155,7 +167,86 @@
         </div>
       </div>
 
-      <div id="round2ResultsView" class="view hidden">
+      <div id="round1ScheduleView" class="view hidden">
+        <section>
+          <div class="section-head">
+            <h2>第一轮赛程</h2>
+            <span class="message">按日期分组，每天可录入三场；填写比分后自动同步为赛果</span>
+          </div>
+          <div class="section-body">
+            <div class="grid-4 schedule-form">
+              <label>日期
+                <input id="round1ScheduleDate" type="date">
+              </label>
+              <label>队伍 A
+                <select id="round1ScheduleA"></select>
+              </label>
+              <label>队伍 B
+                <select id="round1ScheduleB"></select>
+              </label>
+              <div class="schedule-score-inputs">
+                <label>A
+                  <input id="round1ScheduleScoreA" type="number" min="0" max="4" placeholder="-">
+                </label>
+                <label>B
+                  <input id="round1ScheduleScoreB" type="number" min="0" max="4" placeholder="-">
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button id="addRound1Schedule" class="primary" type="button">添加赛程</button>
+            </div>
+            <div id="round1ScheduleMessage" class="message"></div>
+          </div>
+        </section>
+
+        <div id="round1ScheduleList" class="schedule-list"></div>
+      </div>
+      </div>
+
+      <div id="round2Stage" class="round-stage hidden">
+        <section class="round-toolbar">
+          <div class="round-toolbar-main">
+            <div>
+              <h2>第二轮</h2>
+              <span class="message">S/A/B 组积分与卡位赛资格概率</span>
+            </div>
+            <div class="view-tabs" role="tablist" aria-label="第二轮视图">
+              <button id="showRound2Results" class="active" type="button">结果</button>
+              <button id="showRound2Editor" type="button">编辑</button>
+              <button id="showRound2Schedule" type="button">赛程</button>
+            </div>
+          </div>
+          <div class="round-toolbar-actions">
+            <select id="round2ExportImageType" class="round-select" aria-label="第二轮导出图片类型">
+              <option value="standings">当前积分榜</option>
+              <option value="probability" selected>结果概率</option>
+              <option value="impact">单场赛果影响预览</option>
+            </select>
+            <button id="round2ExportImage" type="button">导出图片</button>
+            <button id="round2Recalc" class="primary" type="button">重新计算</button>
+          </div>
+        </section>
+
+        <section id="round2StatsSummary">
+          <div class="section-body">
+            <div class="stat-grid stat-grid-3">
+              <div class="stat"><b id="statRound2Teams">0</b><span>队伍数</span></div>
+              <div class="stat"><b id="statRound2Played">0</b><span>已赛</span></div>
+              <div class="stat"><b id="statRound2Pending">0</b><span>未赛</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="round2TodaySummary" class="hidden">
+          <div class="section-head">
+            <h2>今日赛程</h2>
+            <span id="round2TodayDate" class="message"></span>
+          </div>
+          <div id="round2TodayMatches" class="section-body"></div>
+        </section>
+
+        <div id="round2ResultsView" class="view hidden">
         <section>
           <div class="section-head">
             <h2>第二轮当前积分榜</h2>
@@ -229,6 +320,43 @@
           </section>
         </div>
       </div>
+
+      <div id="round2ScheduleView" class="view hidden">
+        <section>
+          <div class="section-head">
+            <h2>第二轮赛程</h2>
+            <span class="message">按日期分组，每天可录入三场；填写比分后自动同步为赛果</span>
+          </div>
+          <div class="section-body">
+            <div class="grid-4 schedule-form">
+              <label>日期
+                <input id="round2ScheduleDate" type="date">
+              </label>
+              <label>队伍 A
+                <select id="round2ScheduleA"></select>
+              </label>
+              <label>队伍 B
+                <select id="round2ScheduleB"></select>
+              </label>
+              <div class="schedule-score-inputs">
+                <label>A
+                  <input id="round2ScheduleScoreA" type="number" min="0" max="4" placeholder="-">
+                </label>
+                <label>B
+                  <input id="round2ScheduleScoreB" type="number" min="0" max="4" placeholder="-">
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button id="addRound2Schedule" class="primary" type="button">添加赛程</button>
+            </div>
+            <div id="round2ScheduleMessage" class="message"></div>
+          </div>
+        </section>
+
+        <div id="round2ScheduleList" class="schedule-list"></div>
+      </div>
+      </div>
     </main>
   </div>
 
@@ -276,6 +404,12 @@
     </div>
   </aside>
 
-  <script src="kpl_ui.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/io-export.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

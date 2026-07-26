@@ -6,6 +6,7 @@ const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const PORT = Number(process.env.PORT || 8765);
 const DATA_FILE = path.join(ROOT, "data", "kpl_data.json");
+const BACKUP_DIR = path.join(ROOT, "data", "backups");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -52,6 +53,29 @@ function serveStatic(req, res) {
   send(res, 200, fs.readFileSync(target), type);
 }
 
+function dateStamp() {
+  const now = new Date();
+  const pad = (value, size = 2) => String(value).padStart(size, "0");
+  return [
+    now.getFullYear(),
+    pad(now.getMonth() + 1),
+    pad(now.getDate())
+  ].join("-") + "_" + [
+    pad(now.getHours()),
+    pad(now.getMinutes()),
+    pad(now.getSeconds())
+  ].join("-") + `_${pad(now.getMilliseconds(), 3)}`;
+}
+
+function backupDataFile() {
+  if (!fs.existsSync(DATA_FILE)) return null;
+  fs.mkdirSync(BACKUP_DIR, {recursive: true});
+  const backupName = `kpl_data_${dateStamp()}.json`;
+  const backupFile = path.join(BACKUP_DIR, backupName);
+  fs.copyFileSync(DATA_FILE, backupFile);
+  return backupName;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     if (req.url === "/api/data" && req.method === "GET") {
@@ -71,18 +95,21 @@ const server = http.createServer(async (req, res) => {
         round1: {
           played: parsed.round1 && Array.isArray(parsed.round1.played)
             ? parsed.round1.played
-            : (Array.isArray(parsed.played) ? parsed.played : [])
+            : (Array.isArray(parsed.played) ? parsed.played : []),
+          schedule: parsed.round1 && Array.isArray(parsed.round1.schedule) ? parsed.round1.schedule : []
         },
         round2: {
           groups: parsed.round2 && parsed.round2.groups && typeof parsed.round2.groups === "object"
             ? parsed.round2.groups
             : {},
-          played: parsed.round2 && Array.isArray(parsed.round2.played) ? parsed.round2.played : []
+          played: parsed.round2 && Array.isArray(parsed.round2.played) ? parsed.round2.played : [],
+          schedule: parsed.round2 && Array.isArray(parsed.round2.schedule) ? parsed.round2.schedule : []
         }
       };
       fs.mkdirSync(path.dirname(DATA_FILE), {recursive: true});
+      const backup = backupDataFile();
       fs.writeFileSync(DATA_FILE, JSON.stringify(normalized, null, 2) + "\n", "utf8");
-      send(res, 200, JSON.stringify({ok: true}), MIME[".json"]);
+      send(res, 200, JSON.stringify({ok: true, backup}), MIME[".json"]);
       return;
     }
 

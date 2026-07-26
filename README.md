@@ -24,7 +24,14 @@ http://127.0.0.1:8765/
 public/
   kpl_ui.html
   kpl_ui.css
-  kpl_ui.js
+  js/
+    state.js
+    data.js
+    calc.js
+    render.js
+    forms.js
+    io-export.js
+    app.js
 server/
   server.js
 data/
@@ -37,6 +44,18 @@ The app reads and writes `data/kpl_data.json` through the local server API:
 
 - `GET /api/data`
 - `POST /api/data`
+
+Before each successful save, the server copies the previous data file to:
+
+```text
+data/backups/
+```
+
+Backup files use this format:
+
+```text
+kpl_data_YYYY-MM-DD_HH-mm-ss_mmm.json
+```
 
 ## Scripts
 

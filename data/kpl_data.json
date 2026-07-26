@@ -290,30 +290,655 @@
         "b": "WE",
         "scoreA": 3,
         "scoreB": 1
+      },
+      {
+        "a": "Hero",
+        "b": "RNG.M",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "EDG.M",
+        "b": "eStarPro",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "AG",
+        "b": "狼队",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "TTG",
+        "b": "SYG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "KSG",
+        "b": "WST",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "JDG",
+        "b": "DRG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "Hero",
+        "b": "eStarPro",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "狼队",
+        "b": "RW",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "AG",
+        "b": "DYG",
+        "scoreA": 3,
+        "scoreB": 0
       }
-    ]
+    ],
+    "schedule": []
   },
   "round2": {
     "groups": {
       "JDG": "S",
-      "TTG": "",
-      "TES.A": "",
-      "SYG": "",
+      "TTG": "S",
+      "TES.A": "A",
+      "SYG": "A",
       "WE": "B",
-      "DRG": "",
+      "DRG": "B",
       "WB": "S",
       "LGD.NBW": "S",
-      "EDG.M": "",
-      "eStarPro": "",
-      "Hero": "",
-      "RNG.M": "",
-      "AG": "",
-      "KSG": "",
-      "狼队": "",
-      "DYG": "",
-      "RW": "",
+      "EDG.M": "A",
+      "eStarPro": "B",
+      "Hero": "A",
+      "RNG.M": "B",
+      "AG": "S",
+      "KSG": "S",
+      "狼队": "A",
+      "DYG": "B",
+      "RW": "A",
       "WST": "B"
     },
-    "played": []
+    "played": [
+      {
+        "a": "Hero",
+        "b": "SYG",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "RW",
+        "b": "TES.A",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "DRG",
+        "b": "eStarPro",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "狼队",
+        "b": "EDG.M",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "WB",
+        "b": "KSG",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "JDG",
+        "b": "AG",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "JDG",
+        "b": "KSG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "狼队",
+        "b": "RW",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "WB",
+        "b": "AG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "RNG.M",
+        "b": "WE",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "DYG",
+        "b": "WST",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "LGD.NBW",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "SYG",
+        "b": "TES.A",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "a": "WE",
+        "b": "WST",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "Hero",
+        "b": "EDG.M",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "a": "DRG",
+        "b": "RNG.M",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "eStarPro",
+        "b": "DYG",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "a": "JDG",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "Hero",
+        "b": "TES.A",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "LGD.NBW",
+        "b": "WB",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "AG",
+        "b": "KSG",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "DRG",
+        "b": "WST",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "RNG.M",
+        "b": "DYG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "狼队",
+        "b": "SYG",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "EDG.M",
+        "b": "RW",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "LGD.NBW",
+        "b": "JDG",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "AG",
+        "b": "TTG",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "TES.A",
+        "b": "EDG.M",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "DRG",
+        "b": "WE",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "RW",
+        "b": "SYG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "eStarPro",
+        "b": "RNG.M",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "LGD.NBW",
+        "b": "KSG",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "WB",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "SYG",
+        "b": "EDG.M",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "DYG",
+        "b": "DRG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "Hero",
+        "b": "RW",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "a": "RNG.M",
+        "b": "WST",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "a": "WE",
+        "b": "eStarPro",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "a": "狼队",
+        "b": "TES.A",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "a": "JDG",
+        "b": "WB",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "a": "KSG",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "a": "AG",
+        "b": "LGD.NBW",
+        "scoreA": 3,
+        "scoreB": 2
+      }
+    ],
+    "schedule": [
+      {
+        "date": "2026-07-09",
+        "a": "Hero",
+        "b": "SYG",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-09",
+        "a": "RW",
+        "b": "TES.A",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-09",
+        "a": "DRG",
+        "b": "eStarPro",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-10",
+        "a": "狼队",
+        "b": "EDG.M",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-10",
+        "a": "WB",
+        "b": "KSG",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-10",
+        "a": "JDG",
+        "b": "AG",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-12",
+        "a": "JDG",
+        "b": "KSG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-12",
+        "a": "狼队",
+        "b": "RW",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-12",
+        "a": "WB",
+        "b": "AG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-13",
+        "a": "RNG.M",
+        "b": "WE",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-13",
+        "a": "DYG",
+        "b": "WST",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-13",
+        "a": "LGD.NBW",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-15",
+        "a": "SYG",
+        "b": "TES.A",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "date": "2026-07-15",
+        "a": "WE",
+        "b": "WST",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-15",
+        "a": "Hero",
+        "b": "EDG.M",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "date": "2026-07-16",
+        "a": "DRG",
+        "b": "RNG.M",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-16",
+        "a": "eStarPro",
+        "b": "DYG",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "date": "2026-07-16",
+        "a": "JDG",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-17",
+        "a": "Hero",
+        "b": "TES.A",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-17",
+        "a": "LGD.NBW",
+        "b": "WB",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-17",
+        "a": "AG",
+        "b": "KSG",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-18",
+        "a": "DRG",
+        "b": "WST",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-18",
+        "a": "RNG.M",
+        "b": "DYG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-18",
+        "a": "狼队",
+        "b": "SYG",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-19",
+        "a": "EDG.M",
+        "b": "RW",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-19",
+        "a": "LGD.NBW",
+        "b": "JDG",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-19",
+        "a": "AG",
+        "b": "TTG",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-21",
+        "a": "TES.A",
+        "b": "EDG.M",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-21",
+        "a": "DRG",
+        "b": "WE",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-21",
+        "a": "RW",
+        "b": "SYG",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-22",
+        "a": "eStarPro",
+        "b": "RNG.M",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-22",
+        "a": "LGD.NBW",
+        "b": "KSG",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-22",
+        "a": "WB",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-23",
+        "a": "SYG",
+        "b": "EDG.M",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-23",
+        "a": "DYG",
+        "b": "DRG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-23",
+        "a": "Hero",
+        "b": "RW",
+        "scoreA": 1,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-24",
+        "a": "RNG.M",
+        "b": "WST",
+        "scoreA": 3,
+        "scoreB": 0
+      },
+      {
+        "date": "2026-07-24",
+        "a": "WE",
+        "b": "eStarPro",
+        "scoreA": 3,
+        "scoreB": 1
+      },
+      {
+        "date": "2026-07-24",
+        "a": "狼队",
+        "b": "TES.A",
+        "scoreA": 2,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-25",
+        "a": "JDG",
+        "b": "WB",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-25",
+        "a": "KSG",
+        "b": "TTG",
+        "scoreA": 0,
+        "scoreB": 3
+      },
+      {
+        "date": "2026-07-25",
+        "a": "AG",
+        "b": "LGD.NBW",
+        "scoreA": 3,
+        "scoreB": 2
+      },
+      {
+        "date": "2026-07-26",
+        "a": "WST",
+        "b": "eStarPro",
+        "scoreA": null,
+        "scoreB": null
+      },
+      {
+        "date": "2026-07-26",
+        "a": "DYG",
+        "b": "WE",
+        "scoreA": null,
+        "scoreB": null
+      },
+      {
+        "date": "2026-07-26",
+        "a": "狼队",
+        "b": "Hero",
+        "scoreA": null,
+        "scoreB": null
+      }
+    ]
   }
 }
